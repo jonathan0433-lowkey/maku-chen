@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAKU CHEN | Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Mukta:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <button type="button" id="lang">नेपाली</button>
+  <img src="images/hero.jpg" alt="Newari architecture" onerror="this.remove()">
+  <div class="intro">
+    <p class="logo">MAKU CHEN</p>
+    <h1 data-en="A Taste of Newa Heritage." data-ne="नेवाः सम्पदाको स्वाद।"></h1>
+    <a class="button" href="#menu" data-en="Explore Menu" data-ne="मेनु हेर्नुहोस्"></a>
+  </div>
+</header>
+<main>
+  <section class="featured">
+    <h2 data-en="House favourites" data-ne="विशेष परिकार"></h2>
+    <div class="showcase" id="showcase"></div>
+  </section>
+  <input type="search" id="search" placeholder="Search dishes / खोज्नुहोस्" aria-label="Search dishes">
+  <nav id="nav" aria-label="Menu categories"><span id="bar"></span></nav>
+  <div id="menu"></div>
+  <p id="empty" data-en="No dishes found." data-ne="कुनै परिकार भेटिएन।" hidden></p>
+  <section class="heritage">
+    <img src="images/woodcarving.jpg" alt="Newari wood carving" loading="lazy" onerror="this.remove()">
+    <h2 data-en="Carved in Newa tradition" data-ne="नेवाः काष्ठकला"></h2>
+  </section>
+</main>
+<footer>
+  <p class="logo">MAKU CHEN</p>
+  <p data-en="Location: to be added" data-ne="ठेगाना: थपिनेछ"></p>
+  <p data-en="Contact: to be added" data-ne="सम्पर्क: थपिनेछ"></p>
+  <p class="credits">Photos from Wikimedia Commons (cropped): <a href="https://commons.wikimedia.org/wiki/File:Thakali_Khana.jpg">Thakali Khana by Raunak Maskay, CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Indian_Sweets_-_Jalebi.jpg">Jalebi, author and licence</a>, <a href="https://commons.wikimedia.org/wiki/File:Chhwela.jpg">Choila, author and licence</a></p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

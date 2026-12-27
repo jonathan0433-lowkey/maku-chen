@@ -1,0 +1,146 @@
+:root { --wine:#5a1220; --ivory:#f6f0e4; --gold:#a8864a; --wood:#251813; --clay:#8a6a57; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font:400 16px/1.45 Mukta,sans-serif; background:var(--ivory); color:var(--wood); overflow-x:clip; }
+h1,h2,h3,.logo { font-family:"Cormorant Garamond",Mukta,serif; font-weight:600; line-height:1.2; }
+
+/* Opening: short enough that food shows just below */
+.hero { position:relative; min-height:62svh; display:grid; place-items:end center; text-align:center; color:var(--ivory);
+  background:linear-gradient(#3b0d16,var(--wine) 60%,var(--wood)); border-bottom:1px solid var(--gold); }
+.hero > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.intro { position:relative; width:100%; padding:70px 24px 34px; background:linear-gradient(transparent,#1c100cdd); animation:enter 1s ease both; }
+.logo { font-size:clamp(2rem,10vw,2.8rem); white-space:nowrap; letter-spacing:.1em; color:#d6ba7d; }
+h1 { font-size:1.45rem; margin:6px 0 22px; }
+.button { display:inline-block; padding:12px 32px; border:1px solid var(--gold); border-radius:4px; color:var(--ivory); text-decoration:none; transition:.3s; }
+.button:hover, .button:active { background:var(--gold); }
+#lang { position:absolute; top:14px; right:14px; z-index:2; min:auto; min-height:44px; padding:6px 16px; background:#0006; color:var(--ivory); border:1px solid var(--gold); border-radius:4px; font:inherit; }
+[data-en], .words { transition:opacity .25s; }
+.switching [data-en], .switching .words { opacity:0; }
+
+/* Photo area. Without a photo it shows the dish name on carved-wood tones */
+.photo { position:relative; display:grid; place-items:center; overflow:hidden; aspect-ratio:4/5; border-radius:10px; color:#d6ba7d;
+  background:repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 7px),linear-gradient(160deg,var(--wine),var(--wood)); }
+.photo::after { content:""; position:absolute; inset:8px; border:1px solid #a8864a66; border-radius:5px; }
+.photo span { font:600 1.5rem/1.3 "Cormorant Garamond",serif; text-align:center; padding:16px; }
+.photo img { position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+article:hover img, article:active img { transform:scale(1.05); }
+
+.featured { background:var(--wood); color:var(--ivory); padding:28px 0 12px; }
+.featured h2 { padding:0 16px; font-size:1.8rem; }
+.showcase { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:16px 12%; }
+.slide { flex:0 0 100%; max-width:360px; scroll-snap-align:center; opacity:.45; transition:opacity .5s; }
+.slide.current { opacity:1; }
+.slide .photo { aspect-ratio:4/3; }
+.slide h3 { font-size:1.4rem; margin-top:8px; }
+
+/* Sticky categories with a sliding gold underline */
+#nav { position:sticky; top:0; z-index:5; display:flex; overflow-x:auto; background:var(--ivory); border-bottom:1px solid #a8864a55; scrollbar-width:none; }
+#nav a { flex:none; padding:14px; color:var(--clay); text-decoration:none; white-space:nowrap; }
+#nav a.active { color:var(--wine); font-weight:600; }
+#bar { position:absolute; left:0; bottom:0; height:2px; background:var(--gold); transition:transform .35s ease,width .35s ease; }
+
+/* Two columns on every phone */
+.category { max-width:1000px; margin:auto; padding:30px 12px 6px; scroll-margin-top:52px; }
+.category h2 { font-size:1.9rem; color:var(--wine); border-bottom:1px solid #a8864a66; margin-bottom:16px; }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 12px; }
+.dish { display:flex; flex-direction:column; overflow-wrap:anywhere; }
+.reveal { opacity:0; transform:translateY(16px); }
+.dish.show { opacity:1; transform:none; transition:opacity .6s ease,transform .6s ease; transition-delay:var(--delay); }
+.dish h3 { font-size:1.3rem; margin-top:8px; }
+.dish p { font-size:.82rem; font-weight:300; }
+.season { font-size:.75rem; color:var(--wine); border:1px solid var(--gold); border-radius:3px; align-self:start; padding:0 8px; margin-top:6px; }
+.variants { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+.variants button { min-height:40px; padding:4px 10px; font:inherit; font-size:.78rem; background:none; color:var(--wood); border:1px solid #a8864a88; border-radius:4px; transition:.25s; }
+.variants button[aria-pressed="true"] { background:var(--wine); border-color:var(--wine); color:var(--ivory); }
+.price { margin-top:auto; padding-top:8px; font-size:1.1rem; color:var(--wine); }
+.price.changed { animation:enter .35s ease; }
+
+.heritage { position:relative; margin-top:36px; min-height:220px; display:grid; place-items:center; overflow:hidden; background:var(--wine); color:var(--ivory); border-block:4px double var(--gold); text-align:center; }
+.heritage img { position:absolute; width:100%; height:100%; object-fit:cover; opacity:.45; }
+.heritage h2 { position:relative; font-size:2rem; padding:16px; }
+footer { background:var(--wood); color:var(--ivory); text-align:center; padding:36px 16px; }
+a:focus-visible, button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+button:active { transform:scale(.97); }
+@keyframes enter { from { opacity:0; transform:translateY(12px); } }
+@media (min-width:700px) { .grid { grid-template-columns:repeat(4,minmax(0,1fr)); } #nav { justify-content:safe center; } .slide { flex-basis:360px; } }
+@media (prefers-reduced-motion:reduce) { * { animation:none!important; transition:none!important; scroll-behavior:auto!important; } .reveal { opacity:1; transform:none; } }
+
+.credits, .credits a { color:#d6ba7d; font-size:.75rem; margin-top:16px; }
+
+[hidden] { display:none !important; }
+#search { display:block; width:calc(100% - 24px); max-width:480px; margin:14px auto 6px; min-height:46px; padding:8px 14px; font:inherit; background:#fff9; border:1px solid var(--gold); border-radius:6px; }
+#empty { text-align:center; padding:30px; }
+.photo::before { content:"Photo pending"; position:absolute; bottom:18px; font-size:.75rem; }
+
+/* ===== RUSTIC NEWARI KITCHEN THEME =====
+   Delete everything below this line to get the old look back. */
+:root { --wine:#7a2a1c; --brick:#9c432b; --wood:#352115; --ivory:#efe0c2; --cream:#fbf2dd; --gold:#b08a47; --clay:#6f4c36; }
+html { background:var(--ivory); }
+body { background:transparent; }
+
+/* Page texture: a fixed layer (works on iPhone, unlike background-attachment:fixed) */
+body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    repeating-linear-gradient(45deg,transparent 0 21px,#9c432b0d 21px 22px),
+    repeating-linear-gradient(-45deg,transparent 0 21px,#9c432b0d 21px 22px),
+    radial-gradient(ellipse at top,#f7ebd0,#e8d3ad); }
+
+/* Header: brick wall, tiled roof edge and carved-wood beam */
+.hero { border-bottom:10px solid var(--wood); box-shadow:inset 0 -3px var(--gold);
+  background:
+    linear-gradient(#2a120a55,#2a120acc),
+    repeating-linear-gradient(0deg,transparent 0 22px,#e8c9a02b 22px 24px),
+    repeating-linear-gradient(90deg,transparent 0 58px,#e8c9a018 58px 60px),
+    var(--brick); }
+.hero::before { content:""; position:absolute; top:0; left:0; right:0; height:14px; border-bottom:3px solid var(--gold);
+  background:radial-gradient(circle at 12px 0,var(--wood) 11px,transparent 12px) 0 0/24px 14px; }
+.logo { color:#e0c58a; text-shadow:0 3px 0 #2a120a; }
+.intro .logo::after { content:""; display:block; width:120px; height:7px; margin:8px auto 4px; border-block:1px solid var(--gold); }
+h1 { color:var(--cream); font-style:italic; }
+.button { background:#35211599; border:2px solid var(--gold); }
+
+.featured { background:repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 11px),var(--wood); border-bottom:3px solid var(--gold); }
+
+/* Search and category bar */
+#search { background:var(--cream); color:var(--wood); box-shadow:inset 0 2px 5px #35211522; }
+#nav { background:var(--wood); border-bottom:3px solid var(--gold); box-shadow:0 4px 10px #35211540; }
+#nav a { color:#e9d9b8; transition:background .3s,color .3s; }
+#nav a.active { color:#fff6e0; background:var(--brick); }
+#bar { height:3px; background:#e0c58a; }
+
+/* Cream menu cards */
+.category h2 { color:var(--wine); border:0; text-align:center; }
+.category h2::after { content:""; display:block; width:90px; height:6px; margin:6px auto 0; border-block:1px solid var(--gold); }
+.grid { gap:14px 10px; }
+.dish { background:var(--cream); padding:6px 6px 10px; border:1px solid #b08a4766; border-radius:12px; box-shadow:0 3px 8px #35211526; }
+.dish .photo { border-radius:8px; }
+.dish h3 { padding:0 3px; line-height:1.15; }
+.dish p, .dish .price, .dish .variants, .dish .season { margin-inline:3px; }
+.dish p { font-weight:400; color:#4d3524; }
+.dish .price { font-weight:600; }
+.variants button { background:#fffaf0; }
+.variants button[aria-pressed="true"] { background:var(--brick); border-color:var(--brick); }
+.dish.show:active { transform:scale(.985); transition-delay:0s; }
+@media (hover:hover) { .dish.show:hover { transform:translateY(-3px); box-shadow:0 8px 18px #35211535; transition-delay:0s; } }
+
+/* Signature dishes: Traditional Sets on a wooden table */
+#traditional-sets { margin-block:28px 8px; padding:20px 8px 12px; border-block:4px double var(--gold);
+  background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 13px),#4a2c1a; }
+#traditional-sets h2 { color:#f3dfb4; }
+#traditional-sets .dish { border:2px solid var(--gold); box-shadow:0 8px 18px #0006; }
+@media (min-width:700px) { #traditional-sets .grid { grid-template-columns:repeat(2,minmax(0,320px)); justify-content:center; gap:24px; } }
+
+.heritage { background:var(--brick); }
+footer { background:var(--wood); border-top:4px solid var(--gold); }
+@media (prefers-reduced-motion:reduce) { .dish.show:hover, .dish.show:active { transform:none; } }
+
+/* ===== Opening screen: Newari window with a warm red overlay ===== */
+.hero { min-height:78svh; }
+.hero > img { object-position:center 40%; filter:sepia(.25) saturate(1.1); }
+.hero::after { content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(#a2461f66,#7a2a1c8c 45%,#2a0f08f2); }
+.intro { z-index:1; background:none; padding-bottom:44px; }
+.hero::before { z-index:1; }
+.logo { font-size:clamp(2.3rem,11vw,4rem); }
+h1 { margin-bottom:6px; }
+.welcome { max-width:30ch; margin:0 auto 24px; color:#f3dfb4; font-weight:300; }
